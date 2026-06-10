@@ -1,0 +1,13 @@
+# Railway deployment config for the .NET backend
+# Docs: https://docs.railway.app
+# Railway runs commands from the REPO ROOT
+
+[build]
+  buildCommand = "cd backend && dotnet publish -c Release -o ../publish"
+
+[deploy]
+  startCommand = "cd publish && dotnet SmartDeliveryAPI.dll"
+  healthcheckPath = "/"
+  healthcheckTimeout = 60
+  restartPolicyType = "on_failure"
+  restartPolicyMaxRetries = 3

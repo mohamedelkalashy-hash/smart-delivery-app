@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#FF4500" />
+  <meta name="description" content="Smart Delivery - Order from the best restaurants & stores near you" id="metaDesc" />
+  <title id="pageTitle">Smart Delivery 🚀</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/app.css" />
+  <link rel="stylesheet" href="css/features.css" />
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="SmartDlvry" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+</head>
+<body>
+
+<!-- ====== SPLASH SCREEN ====== -->
+<div id="splashScreen" class="splash-screen">
+  <div class="splash-logo">
+    <div class="splash-icon">🚀</div>
+    <h1 class="splash-title" data-i18n="appName">سمارت ديليفري</h1>
+    <p class="splash-sub" data-i18n="appTagline">كل اللي تحتاجه في مكان واحد</p>
+  </div>
+  <div class="splash-loader">
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+</div>
+
+<!-- ====== MAIN APP ====== -->
+<div id="app" class="app-container" style="display:none">
+
+  <!-- TOP HEADER -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="location-info" id="locationBtn">
+        <span class="loc-icon">📍</span>
+        <div class="loc-text">
+          <span class="loc-label" data-i18n="deliverTo">توصيل إلى</span>
+          <span class="loc-name" id="locationName" data-i18n="home">المنزل</span>
+        </div>
+        <span class="loc-arrow">▾</span>
+      </div>
+      <div class="header-actions">
+        <!-- Language Toggle -->
+        <button class="icon-btn lang-toggle" id="langToggleApp" title="Switch to English">🌐 EN</button>
+        <button class="icon-btn notif-btn" id="notifBtn">
+          🔔
+          <span class="badge" id="notifBadge" style="display:none">0</span>
+        </button>
+        <button class="icon-btn cart-btn" id="cartBtn">
+          🛒
+          <span class="badge" id="cartBadge">0</span>
+        </button>
+        <button class="icon-btn" id="profileBtn" title="My Profile">👤</button>
+      </div>
+    </div>
+
+    <!-- SEARCH BAR -->
+    <div class="search-wrap">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchInput" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث عن مطعم أو منتج..." />
+        <button class="filter-btn" id="filterBtn">⚙️</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- PROMO BANNER -->
+  <div class="promo-slider" id="promoBanner">
+    <div class="promo-track" id="promoTrack">
+      <div class="promo-slide slide-1">
+        <div class="promo-content">
+          <span class="promo-tag" data-i18n="promoTag1">عرض اليوم</span>
+          <h3 data-i18n="promoH1">خصم 30% على أول طلب 🎉</h3>
+          <p data-i18n="promoP1">استخدم كود: SMART30</p>
+          <button class="promo-btn" data-i18n="promoBtn1">احصل عليه</button>
+        </div>
+        <div class="promo-emoji">🍕</div>
+      </div>
+      <div class="promo-slide slide-2">
+        <div class="promo-content">
+          <span class="promo-tag" data-i18n="promoTag2">سوبرماركت</span>
+          <h3 data-i18n="promoH2">توصيل مجاني للبقالة 🛍️</h3>
+          <p data-i18n="promoP2">فوق 150 جنيه</p>
+          <button class="promo-btn" data-i18n="promoBtn2">اطلب الآن</button>
+        </div>
+        <div class="promo-emoji">🛒</div>
+      </div>
+      <div class="promo-slide slide-3">
+        <div class="promo-content">
+          <span class="promo-tag" data-i18n="promoTag3">جديد</span>
+          <h3 data-i18n="promoH3">محلات صيدليات 💊</h3>
+          <p data-i18n="promoP3">توصيل خلال 30 دقيقة</p>
+          <button class="promo-btn" data-i18n="promoBtn3">اكتشف</button>
+        </div>
+        <div class="promo-emoji">💊</div>
+      </div>
+    </div>
+    <div class="promo-dots" id="promoDots"></div>
+  </div>
+
+  <!-- CATEGORY TABS -->
+  <div class="category-section">
+    <div class="category-scroll" id="categoryScroll">
+      <button class="cat-btn active" data-cat="all" data-i18n="catAll">🏠 الكل</button>
+      <button class="cat-btn" data-cat="restaurant" data-i18n="catRestaurant">🍽️ مطاعم</button>
+      <button class="cat-btn" data-cat="grocery" data-i18n="catGrocery">🛒 سوبرماركت</button>
+      <button class="cat-btn" data-cat="pharmacy" data-i18n="catPharmacy">💊 صيدلية</button>
+      <button class="cat-btn" data-cat="coffee" data-i18n="catCoffee">☕ كافيهات</button>
+      <button class="cat-btn" data-cat="sweets" data-i18n="catSweets">🍰 حلويات</button>
+      <button class="cat-btn" data-cat="electronics" data-i18n="catElectronics">📱 إلكترونيات</button>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT SCROLL -->
+  <div class="main-scroll" id="mainScroll">
+
+    <!-- FEATURED SECTION -->
+    <section class="section">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="fastestDelivery">⚡ أسرع توصيل</h2>
+        <a href="#" class="see-all" data-i18n="seeAll">عرض الكل</a>
+      </div>
+      <div class="stores-grid" id="featuredStores"></div>
+    </section>
+
+    <!-- NEAR YOU -->
+    <section class="section" id="nearYouSection">
+      <div class="section-header">
+        <h2 class="section-title" data-i18n="nearYou">📍 قريب منك</h2>
+        <a href="#" class="see-all" data-i18n="seeAll">عرض الكل</a>
+      </div>
+      <div class="stores-list" id="nearStores"></div>
+    </section>
+
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-page="home">
+      <span class="nav-icon">🏠</span>
+      <span class="nav-label" data-i18n="navHome">الرئيسية</span>
+    </button>
+    <button class="nav-item" data-page="orders">
+      <span class="nav-icon">📦</span>
+      <span class="nav-label" data-i18n="navOrders">طلباتي</span>
+    </button>
+    <button class="nav-item" data-page="favorites">
+      <span class="nav-icon">❤️</span>
+      <span class="nav-label" data-i18n="navFavorites">المفضلة</span>
+    </button>
+    <button class="nav-item" data-page="profile">
+      <span class="nav-icon">👤</span>
+      <span class="nav-label" data-i18n="navProfile">حسابي</span>
+    </button>
+  </nav>
+
+</div>
+
+<!-- ====== STORE MODAL ====== -->
+<div id="storeModal" class="modal-overlay" style="display:none">
+  <div class="store-sheet">
+    <div class="sheet-handle"></div>
+    <div class="store-header-img" id="storeHeaderImg"></div>
+    <div class="store-sheet-content">
+      <div class="store-meta">
+        <div class="store-logo-wrap" id="storeLogoWrap"></div>
+        <div class="store-info-main">
+          <h2 id="storeModalName">اسم المحل</h2>
+          <div class="store-stats">
+            <span class="stat">⭐ <span id="storeModalRating">4.5</span></span>
+            <span class="stat">⏱️ <span id="storeModalTime">25 دق</span></span>
+            <span class="stat">🚴 <span id="storeModalFee">مجاني</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="menu-categories" id="menuCats"></div>
+      <div class="menu-items" id="menuItems"></div>
+      <div class="store-ratings-section" id="storeRatingsSection">
+        <!-- Loaded dynamically when store opens -->
+      </div>
+    </div>
+    <button class="close-sheet" id="closeSheet">✕</button>
+  </div>
+</div>
+
+<!-- ====== CART SHEET ====== -->
+<div id="cartSheet" class="modal-overlay" style="display:none">
+  <div class="cart-sheet">
+    <div class="sheet-handle"></div>
+    <h2 class="cart-title" data-i18n="cartTitle">🛒 سلة الطلبات</h2>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer">
+      <div class="cart-summary">
+        <div class="sum-row"><span data-i18n="subtotal">المجموع</span><span id="cartSubtotal">0 ج</span></div>
+        <div class="sum-row"><span data-i18n="delivery">التوصيل</span><span id="cartDelivery">15 ج</span></div>
+        <div class="sum-row total-row"><span data-i18n="total">الإجمالي</span><span id="cartTotal">0 ج</span></div>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn" data-i18n="checkoutBtn">تأكيد الطلب 🚀</button>
+    </div>
+    <button class="close-sheet" id="closeCart">✕</button>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS -->
+<div id="orderSuccess" class="success-overlay" style="display:none">
+  <div class="success-box">
+    <div class="success-anim">✅</div>
+    <h2 data-i18n="orderConfirmed">تم تأكيد طلبك!</h2>
+    <p data-i18n="orderPreparing">جاري تجهيز طلبك وسيصلك خلال</p>
+    <div class="eta-display" id="etaDisplay">35 دقيقة</div>
+    <div class="order-tracker">
+      <div class="track-step active"><span>📋</span><small data-i18n="trackReceived">استلام</small></div>
+      <div class="track-line"></div>
+      <div class="track-step"><span>👨‍🍳</span><small data-i18n="trackPreparing">تجهيز</small></div>
+      <div class="track-line"></div>
+      <div class="track-step"><span>🚴</span><small data-i18n="trackOnWay">توصيل</small></div>
+      <div class="track-line"></div>
+      <div class="track-step"><span>🏠</span><small data-i18n="trackDelivered">وصل</small></div>
+    </div>
+    <button class="back-home-btn" id="backHomeBtn" data-i18n="backHome">العودة للرئيسية</button>
+  </div>
+</div>
+
+<!-- ====== ONBOARDING ====== -->
+<div id="onboarding" class="onboarding-screen">
+  <div class="ob-slides" id="obSlides">
+    <div class="ob-slide ob-slide-1">
+      <div class="ob-illus">🚀</div>
+      <h2 class="ob-title">Everything you need, in one place</h2>
+      <p class="ob-sub">Restaurants, supermarkets, pharmacies & cafés — delivered to your door in minutes</p>
+    </div>
+    <div class="ob-slide ob-slide-2">
+      <div class="ob-illus">⚡</div>
+      <h2 class="ob-title">Lightning-fast delivery</h2>
+      <p class="ob-sub">Average delivery time just 30 minutes — track your order live, step by step</p>
+    </div>
+    <div class="ob-slide ob-slide-3">
+      <div class="ob-illus">🎁</div>
+      <h2 class="ob-title">Deals & discounts every day</h2>
+      <p class="ob-sub">Get the best offers from your favourite stores with exclusive coupon codes</p>
+    </div>
+  </div>
+  <div class="ob-footer">
+    <div class="ob-dots" id="obDots"></div>
+    <button class="ob-btn" id="obNextBtn">Next</button>
+    <span class="ob-skip" id="obSkip">Skip</span>
+  </div>
+</div>
+
+<!-- ====== LOGIN SCREEN ====== -->
+<div id="loginScreen" class="auth-screen" style="display:none">
+  <div class="auth-hero">
+    <div class="auth-hero-icon">🚀</div>
+    <h1>Smart Delivery</h1>
+    <p>Sign in and start ordering</p>
+  </div>
+  <div class="auth-body">
+    <span class="auth-label">Phone Number</span>
+    <div class="auth-input-wrap">
+      <span class="auth-prefix">+20</span>
+      <input class="auth-input has-prefix" id="phoneInput" type="tel" placeholder="10x xxx xxxx" maxlength="11"/>
+    </div>
+    <button class="auth-btn" id="sendOtpBtn">Send Verification Code 📲</button>
+    <div class="auth-divider">or sign in with</div>
+    <div class="social-btns">
+      <button class="social-btn" id="googleLoginBtn">🌐 Google</button>
+      <button class="social-btn" id="guestBtn">👤 Guest</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== OTP SCREEN ====== -->
+<div id="otpScreen" class="auth-screen" style="display:none">
+  <div class="auth-hero" style="position:relative">
+    <button class="auth-back" id="otpBack">←</button>
+    <div class="auth-hero-icon">📲</div>
+    <h1>Enter Verification Code</h1>
+    <p id="otpPhoneDisplay">Sent to +20 ...</p>
+  </div>
+  <div class="auth-body" style="text-align:center">
+    <div class="otp-boxes" id="otpBoxes">
+      <input class="otp-box" maxlength="1" type="text" inputmode="numeric"/>
+      <input class="otp-box" maxlength="1" type="text" inputmode="numeric"/>
+      <input class="otp-box" maxlength="1" type="text" inputmode="numeric"/>
+      <input class="otp-box" maxlength="1" type="text" inputmode="numeric"/>
+    </div>
+    <button class="auth-btn" id="verifyOtpBtn">Verify & Enter ✅</button>
+    <p class="otp-resend">Didn't receive the code? <span id="resendOtp">Resend</span></p>
+  </div>
+</div>
+
+<!-- ====== NOTIFICATIONS PANEL ====== -->
+<div id="notifPanel" class="notif-panel" style="display:none">
+  <div class="notif-sheet" id="notifSheet">
+    <div class="notif-header">
+      <h2>🔔 الإشعارات</h2>
+      <button class="notif-close" id="notifClose">✕</button>
+    </div>
+    <div class="notif-list" id="notifList"></div>
+  </div>
+</div>
+
+<!-- ====== LOCATION PICKER ====== -->
+<div id="locationModal" class="location-modal" style="display:none">
+  <div class="location-sheet">
+    <div class="location-map-preview">
+      <span class="location-pin">📍</span>
+    </div>
+    <div class="location-body">
+      <h2>اختر منطقة التوصيل</h2>
+      <div class="location-zones" id="locationZones"></div>
+      <button class="location-confirm-btn" id="locationConfirmBtn">تأكيد الموقع ✅</button>
+    </div>
+  </div>
+</div>
+
+<!-- ====== CHECKOUT OVERLAY ====== -->
+<div id="checkoutFlow" class="checkout-overlay" style="display:none">
+  <div class="checkout-header">
+    <button class="checkout-back" id="checkoutBackBtn">←</button>
+    <div class="checkout-title" id="checkoutStepTitle">عنوان التوصيل</div>
+  </div>
+  <div class="checkout-steps" id="checkoutStepBars">
+    <div class="c-step active" id="cstep-1"></div>
+    <div class="c-step" id="cstep-2"></div>
+    <div class="c-step" id="cstep-3"></div>
+  </div>
+  <div class="checkout-body" id="checkoutBody"></div>
+  <div class="checkout-footer">
+    <button class="checkout-next-btn" id="checkoutNextBtn">التالي ←</button>
+  </div>
+</div>
+
+<!-- ====== RATING MODAL ====== -->
+<div id="ratingModal" class="rating-modal" style="display:none">
+  <div class="rating-box">
+    <div class="rating-store" id="ratingStoreInfo"></div>
+    <p class="rating-title">كيف كانت تجربتك؟ ⭐</p>
+    <div class="stars-row" id="starsRow">
+      <span class="star-btn" data-val="1">⭐</span>
+      <span class="star-btn" data-val="2">⭐</span>
+      <span class="star-btn" data-val="3">⭐</span>
+      <span class="star-btn" data-val="4">⭐</span>
+      <span class="star-btn" data-val="5">⭐</span>
+    </div>
+    <textarea class="rating-comment" id="ratingComment" rows="3" placeholder="شاركنا رأيك... (اختياري)"></textarea>
+    <button class="rating-submit" id="ratingSubmitBtn">إرسال التقييم 🚀</button>
+    <span class="rating-skip" id="ratingSkip">تخطي</span>
+  </div>
+</div>
+
+<!-- ====== PROFILE MODAL ====== -->
+<div id="profileModal" class="profile-modal" style="display:none">
+  <div class="profile-sheet">
+    <div class="profile-header">
+      <div class="profile-avatar">👤</div>
+      <div class="profile-info">
+        <h2 id="profileName">Guest User</h2>
+        <p id="profilePhone">Not signed in</p>
+      </div>
+      <button class="profile-close-btn" id="profileClose">✕</button>
+    </div>
+    <div class="profile-stats">
+      <div class="profile-stat"><div class="profile-stat-val" id="statOrders">0</div><div class="profile-stat-lbl">Orders</div></div>
+      <div class="profile-stat"><div class="profile-stat-val" id="statSpent">0</div><div class="profile-stat-lbl">EGP Spent</div></div>
+      <div class="profile-stat"><div class="profile-stat-val" id="statFavs">0</div><div class="profile-stat-lbl">Favorites</div></div>
+    </div>
+    <div class="profile-section-title">📦 Order History</div>
+    <div class="order-hist-list" id="orderHistList">
+      <div style="text-align:center;padding:24px;color:var(--text3)">Loading...</div>
+    </div>
+    <div class="profile-section-title">❤️ Favorite Stores</div>
+    <div class="fav-stores-grid" id="favStoresGrid"></div>
+    <div class="profile-section-title">⚙️ Settings</div>
+    <div class="profile-menu">
+      <div class="profile-menu-item" id="pmLang"><span class="pm-icon">🌐</span> Language / اللغة</div>
+      <div class="profile-menu-item" id="pmNotif"><span class="pm-icon">🔔</span> Notifications</div>
+      <div class="profile-menu-item" id="pmHelp"><span class="pm-icon">💬</span> Help & Support</div>
+      <div class="profile-menu-item danger" id="pmLogout"><span class="pm-icon">🚪</span> Sign Out</div>
+    </div>
+  </div>
+</div>
+
+<!-- ====== SEARCH OVERLAY ====== -->
+<div id="searchOverlay" class="search-results-overlay" style="display:none">
+  <div class="search-results-header">
+    <button class="search-results-back" id="searchBack">←</button>
+    <input class="search-input-inline" id="searchInline" placeholder="Search stores & items..." autofocus />
+  </div>
+  <div id="searchResultsBody"></div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/app.js"></script>
+<script src="js/api-hooks.js"></script>
+<script src="js/features.js"></script>
+<script src="js/sync.js"></script>
+<script>
+  // Register service worker for PWA / offline support
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').then(reg => {
+        console.log('✅ SW registered:', reg.scope);
+      }).catch(err => console.warn('SW registration failed:', err));
+    });
+  }
+</script>
+</body>
+</html>

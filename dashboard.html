@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title id="dashPageTitle">Dashboard - Smart Delivery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <span class="brand-icon">🚀</span>
+    <span class="brand-name" data-i18n="appName">سمارت ديليفري</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a class="nav-link active" data-page="overview" href="#">
+      <span class="nl-icon">📊</span><span class="nl-text" data-i18n="overview">نظرة عامة</span>
+    </a>
+    <a class="nav-link" data-page="orders" href="#">
+      <span class="nl-icon">📦</span><span class="nl-text" data-i18n="orders">الطلبات</span>
+      <span class="nav-badge" id="newOrdersBadge">5</span>
+    </a>
+    <a class="nav-link" data-page="stores" href="#">
+      <span class="nl-icon">🏪</span><span class="nl-text" data-i18n="stores">المحلات والمطاعم</span>
+    </a>
+    <a class="nav-link" data-page="products" href="#">
+      <span class="nl-icon">🍽️</span><span class="nl-text" data-i18n="products">المنتجات والقوائم</span>
+    </a>
+    <a class="nav-link" data-page="customers" href="#">
+      <span class="nl-icon">👥</span><span class="nl-text" data-i18n="customers">العملاء</span>
+    </a>
+    <a class="nav-link" data-page="drivers" href="#">
+      <span class="nl-icon">🚴</span><span class="nl-text" data-i18n="drivers">المناديب</span>
+    </a>
+    <a class="nav-link" data-page="promo" href="#">
+      <span class="nl-icon">🎁</span><span class="nl-text" data-i18n="promo">الكوبونات</span>
+    </a>
+    <a class="nav-link" data-page="reports" href="#">
+      <span class="nl-icon">📈</span><span class="nl-text" data-i18n="reports">التقارير</span>
+    </a>
+    <a class="nav-link" data-page="settings" href="#">
+      <span class="nl-icon">⚙️</span><span class="nl-text" data-i18n="settings">الإعدادات</span>
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="admin-info">
+      <div class="admin-avatar">👑</div>
+      <div>
+        <div class="admin-name" data-i18n="adminName">أدمن النظام</div>
+        <div class="admin-role">Super Admin</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main-content">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <button class="menu-toggle" id="menuToggle">☰</button>
+    <div class="topbar-left">
+      <h1 class="page-title" id="pageTitle" data-i18n="overview">نظرة عامة</h1>
+      <span class="date-display" id="dateDisplay"></span>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <span>🔍</span>
+        <input type="text" data-i18n-placeholder="quickSearch" placeholder="بحث سريع..." id="quickSearch"/>
+      </div>
+      <button class="notif-icon" id="dashNotif">🔔 <span class="notif-dot"></span></button>
+      <!-- Language Toggle -->
+      <button class="lang-toggle dash-lang-toggle" id="langToggleDash" title="Switch to English">🌐 EN</button>
+      <a href="index.html" class="view-app-btn" target="_blank" data-i18n="viewApp">👁️ عرض التطبيق</a>
+    </div>
+  </header>
+
+  <!-- PAGES CONTAINER -->
+  <div class="pages-wrap">
+
+    <!-- ===== OVERVIEW PAGE ===== -->
+    <div class="page active" id="page-overview">
+      <!-- KPI CARDS -->
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-orders">
+          <div class="kpi-icon">📦</div>
+          <div class="kpi-data">
+            <div class="kpi-val" id="kpiOrders" data-target="1248">0</div>
+            <div class="kpi-label" data-i18n="totalOrders">إجمالي الطلبات</div>
+            <div class="kpi-change up" data-i18n="kpiChange_orders">↑ 12% من الأمس</div>
+          </div>
+        </div>
+        <div class="kpi-card kpi-revenue">
+          <div class="kpi-icon">💰</div>
+          <div class="kpi-data">
+            <div class="kpi-val" id="kpiRevenue" data-target="84350" data-prefix="" data-suffix=" ج">0</div>
+            <div class="kpi-label" data-i18n="todayRevenue">الإيرادات اليوم</div>
+            <div class="kpi-change up" data-i18n="kpiChange_revenue">↑ 8% من الأمس</div>
+          </div>
+        </div>
+        <div class="kpi-card kpi-customers">
+          <div class="kpi-icon">👥</div>
+          <div class="kpi-data">
+            <div class="kpi-val" id="kpiCustomers" data-target="3821">0</div>
+            <div class="kpi-label" data-i18n="activeCustomers">عملاء نشطون</div>
+            <div class="kpi-change up" data-i18n="kpiChange_customers">↑ 5% هذا الأسبوع</div>
+          </div>
+        </div>
+        <div class="kpi-card kpi-stores">
+          <div class="kpi-icon">🏪</div>
+          <div class="kpi-data">
+            <div class="kpi-val" id="kpiStores" data-target="47">0</div>
+            <div class="kpi-label" data-i18n="registeredStores">محلات مسجلة</div>
+            <div class="kpi-change up" data-i18n="kpiChange_stores">↑ 3 جديد هذا الشهر</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dash-grid-2">
+        <!-- CHART -->
+        <div class="dash-card">
+          <div class="card-header">
+            <h3 data-i18n="chartRevenue">📈 إيرادات آخر 7 أيام</h3>
+            <select class="card-select" id="chartPeriodSelect">
+              <option data-i18n="chartLast7">آخر 7 أيام</option>
+              <option data-i18n="chartLast30">آخر 30 يوم</option>
+            </select>
+          </div>
+          <canvas id="revenueChart" height="200"></canvas>
+        </div>
+
+        <!-- CATEGORY PIE -->
+        <div class="dash-card">
+          <div class="card-header"><h3 data-i18n="chartDist">🥧 توزيع الطلبات</h3></div>
+          <canvas id="catChart" height="200"></canvas>
+          <div class="pie-legend" id="pieLegend"></div>
+        </div>
+      </div>
+
+      <div class="dash-grid-2">
+        <!-- RECENT ORDERS -->
+        <div class="dash-card">
+          <div class="card-header">
+            <h3 data-i18n="recentOrders">🕐 آخر الطلبات</h3>
+            <a href="#" class="see-all-link" data-page="orders" data-i18n="seeAllLink">عرض الكل</a>
+          </div>
+          <div class="mini-orders" id="miniOrders"></div>
+        </div>
+
+        <!-- TOP STORES -->
+        <div class="dash-card">
+          <div class="card-header"><h3 data-i18n="topStores">🏆 أفضل المحلات</h3></div>
+          <div class="top-stores-list" id="topStoresList"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== ORDERS PAGE ===== -->
+    <div class="page" id="page-orders">
+      <div class="page-toolbar">
+        <div class="filter-tabs" id="orderFilterTabs">
+          <button class="filter-tab active" data-filter="all" data-i18n="filterAll">الكل</button>
+          <button class="filter-tab" data-filter="new" data-i18n="filterNew">جديد</button>
+          <button class="filter-tab" data-filter="preparing" data-i18n="filterPreparing">جاري التجهيز</button>
+          <button class="filter-tab" data-filter="on-way" data-i18n="filterOnWay">في الطريق</button>
+          <button class="filter-tab" data-filter="delivered" data-i18n="filterDelivered">تم التوصيل</button>
+          <button class="filter-tab" data-filter="cancelled" data-i18n="filterCancelled">ملغي</button>
+        </div>
+      </div>
+      <div class="dash-card" style="overflow:hidden">
+        <table class="data-table" id="ordersTable">
+          <thead>
+            <tr>
+              <th data-i18n="colOrderNum">رقم الطلب</th>
+              <th data-i18n="colCustomer">العميل</th>
+              <th data-i18n="colStore">المحل</th>
+              <th data-i18n="colItems">المنتجات</th>
+              <th data-i18n="colTotal">الإجمالي</th>
+              <th data-i18n="colStatus">الحالة</th>
+              <th data-i18n="colTime">الوقت</th>
+              <th data-i18n="colAction">إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== STORES PAGE ===== -->
+    <div class="page" id="page-stores">
+      <div class="page-toolbar">
+        <button class="action-btn primary" id="addStoreBtn" data-i18n="addStorBtn">+ إضافة محل جديد</button>
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all" data-i18n="filterAll">الكل</button>
+          <button class="filter-tab" data-filter="restaurant" data-i18n="filterRestaurants">مطاعم</button>
+          <button class="filter-tab" data-filter="grocery" data-i18n="filterGrocery">سوبرماركت</button>
+          <button class="filter-tab" data-filter="pharmacy" data-i18n="filterPharmacy">صيدلية</button>
+          <button class="filter-tab" data-filter="coffee" data-i18n="filterCoffee">كافيه</button>
+        </div>
+      </div>
+      <div class="stores-dash-grid" id="storesDashGrid"></div>
+    </div>
+
+    <!-- ===== PRODUCTS PAGE ===== -->
+    <div class="page" id="page-products">
+      <div class="page-toolbar">
+        <button class="action-btn primary" onclick="openAddProductModal()">+ Add New Product</button>
+        <select class="card-select" id="productsStoreFilter" style="margin-right:auto">
+          <option value="all">All Stores</option>
+        </select>
+      </div>
+      <div class="dash-card" style="overflow:hidden">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Product Name</th>
+              <th>Description</th>
+              <th>Store</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productsList"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="page" id="page-customers">
+      <div class="dash-card" style="overflow:hidden">
+        <table class="data-table">
+          <thead>
+            <tr id="customersHeader">
+              <th>#</th><th data-i18n-col="customers_col:1">الاسم</th><th data-i18n-col="customers_col:2">التليفون</th><th data-i18n-col="customers_col:3">الطلبات</th><th data-i18n-col="customers_col:4">الإنفاق</th><th data-i18n-col="customers_col:5">آخر طلب</th><th data-i18n-col="customers_col:6">الحالة</th>
+            </tr>
+          </thead>
+          <tbody id="customersBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ===== DRIVERS PAGE ===== -->
+    <div class="page" id="page-drivers">
+      <div class="page-toolbar">
+        <button class="action-btn primary" data-i18n="addDriverBtn">+ إضافة مندوب</button>
+      </div>
+      <div class="drivers-grid" id="driversGrid"></div>
+    </div>
+
+    <!-- ===== PROMO PAGE ===== -->
+    <div class="page" id="page-promo">
+      <div class="page-toolbar">
+        <button class="action-btn primary" id="addPromoBtn" data-i18n="addPromoBtn">+ كوبون جديد</button>
+      </div>
+      <div class="promos-grid" id="promosGrid"></div>
+    </div>
+
+    <!-- ===== REPORTS PAGE ===== -->
+    <div class="page" id="page-reports">
+      <div class="dash-grid-2">
+        <div class="dash-card">
+          <div class="card-header"><h3 data-i18n="reportsSales">📊 أداء المبيعات الشهرية</h3></div>
+          <canvas id="monthChart" height="250"></canvas>
+        </div>
+        <div class="dash-card">
+          <div class="card-header"><h3 data-i18n="reportsZones">🗺️ أكثر المناطق طلبات</h3></div>
+          <div class="zone-list" id="zoneList"></div>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="card-header"><h3 data-i18n="reportsExport">📥 تصدير التقارير</h3></div>
+        <div class="export-btns">
+          <button class="export-btn" id="exportPDF" data-i18n="exportPDF">📄 PDF</button>
+          <button class="export-btn" id="exportExcel" data-i18n="exportExcel">📊 Excel</button>
+          <button class="export-btn" id="exportCopy" data-i18n="exportCopy">📋 نسخ</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== SETTINGS PAGE ===== -->
+    <div class="page" id="page-settings">
+      <div class="dash-grid-2">
+        <div class="dash-card">
+          <h3 style="margin-bottom:20px" data-i18n="settingsTitle">⚙️ إعدادات التطبيق</h3>
+          <div class="settings-form">
+            <label class="form-group">
+              <span data-i18n="labelAppName">اسم التطبيق</span>
+              <input type="text" value="سمارت ديليفري" class="form-input"/>
+            </label>
+            <label class="form-group">
+              <span data-i18n="labelDeliveryFee">رسوم التوصيل الافتراضية</span>
+              <input type="number" value="15" class="form-input"/>
+            </label>
+            <label class="form-group">
+              <span data-i18n="labelMinOrder">الحد الأدنى للطلب (ج)</span>
+              <input type="number" value="50" class="form-input"/>
+            </label>
+            <label class="form-group">
+              <span data-i18n="labelDeliveryTime">وقت التوصيل الافتراضي (دقيقة)</span>
+              <input type="number" value="45" class="form-input"/>
+            </label>
+            <div class="toggle-group">
+              <span data-i18n="labelAcceptOrders">قبول طلبات جديدة</span>
+              <div class="toggle active" id="acceptToggle"></div>
+            </div>
+            <div class="toggle-group">
+              <span data-i18n="labelMaintenance">وضع الصيانة</span>
+              <div class="toggle" id="maintToggle"></div>
+            </div>
+            <button class="action-btn primary" style="margin-top:16px;width:100%" id="saveSettingsBtn" data-i18n="saveSettings">حفظ الإعدادات</button>
+          </div>
+        </div>
+        <div class="dash-card">
+          <h3 style="margin-bottom:20px" data-i18n="themeTitle">🎨 مظهر التطبيق</h3>
+          <div class="color-pickers">
+            <div class="color-option active" style="background:linear-gradient(135deg,#FF4500,#FF8C00)" onclick="pickTheme(this,'#FF4500')"></div>
+            <div class="color-option" style="background:linear-gradient(135deg,#6C3CE1,#3CC8FF)" onclick="pickTheme(this,'#6C3CE1')"></div>
+            <div class="color-option" style="background:linear-gradient(135deg,#00B09B,#96C93D)" onclick="pickTheme(this,'#00B09B')"></div>
+            <div class="color-option" style="background:linear-gradient(135deg,#E44D7B,#FF7043)" onclick="pickTheme(this,'#E44D7B')"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ADD STORE MODAL -->
+<div class="modal-bg" id="addStoreModal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 data-i18n="addStoreTitle">🏪 إضافة محل جديد</h2>
+      <button class="modal-close" id="closeAddStore">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-group"><span data-i18n="labelStoreName">اسم المحل</span><input class="form-input" data-i18n-placeholder="placeholderStoreName" placeholder="مثل: مطعم الشيف"/></label>
+        <label class="form-group"><span data-i18n="labelStoreType">نوع المحل</span>
+          <select class="form-input">
+            <option data-i18n="optRestaurant">مطعم</option>
+            <option data-i18n="optGrocery">سوبرماركت</option>
+            <option data-i18n="optPharmacy">صيدلية</option>
+            <option data-i18n="optCoffee">كافيه</option>
+            <option data-i18n="optSweets">حلويات</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="form-group"><span data-i18n="labelPhone">رقم التليفون</span><input class="form-input" placeholder="01xxxxxxxxx"/></label>
+        <label class="form-group"><span data-i18n="labelAddress">العنوان</span><input class="form-input" data-i18n-placeholder="placeholderAddress" placeholder="العنوان الكامل"/></label>
+      </div>
+      <div class="form-row">
+        <label class="form-group"><span data-i18n="labelFee">رسوم التوصيل (ج)</span><input class="form-input" type="number" data-i18n-placeholder="placeholderFee" placeholder="0 = مجاني"/></label>
+        <label class="form-group"><span data-i18n="labelTime">وقت التوصيل (دق)</span><input class="form-input" type="number" placeholder="30"/></label>
+      </div>
+      <label class="form-group"><span data-i18n="labelDesc">وصف المحل</span><textarea class="form-input" rows="3" data-i18n-placeholder="placeholderDesc" placeholder="وصف مختصر للمحل..."></textarea></label>
+    </div>
+    <div class="modal-footer">
+      <button class="action-btn secondary" id="cancelAddStore" data-i18n="cancelBtn">إلغاء</button>
+      <button class="action-btn primary" id="saveStoreBtn" data-i18n="saveStoreBtn">حفظ المحل</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PRODUCT MODAL -->
+<div class="modal-bg" id="addProductModal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2 id="prodModalTitle">+ Add New Product</h2>
+      <button class="modal-close" onclick="document.getElementById('addProductModal').style.display='none'">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-group">
+          <span>Store</span>
+          <select class="form-input" id="prodStoreSelect">
+          </select>
+        </label>
+        <label class="form-group">
+          <span>Emoji</span>
+          <input class="form-input" id="prodEmoji" placeholder="🍽️" maxlength="4"/>
+        </label>
+      </div>
+      <div class="form-row">
+        <label class="form-group">
+          <span>Product Name</span>
+          <input class="form-input" id="prodName" placeholder="e.g. Cheeseburger"/>
+        </label>
+        <label class="form-group">
+          <span>Price (EGP)</span>
+          <input class="form-input" id="prodPrice" type="number" placeholder="99"/>
+        </label>
+      </div>
+      <label class="form-group">
+        <span>Category</span>
+        <input class="form-input" id="prodCat" placeholder="e.g. Burgers, Drinks, Desserts"/>
+      </label>
+      <label class="form-group">
+        <span>Description</span>
+        <textarea class="form-input" id="prodDesc" rows="2" placeholder="Short description..."></textarea>
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button class="action-btn secondary" onclick="document.getElementById('addProductModal').style.display='none'">Cancel</button>
+      <button class="action-btn primary" onclick="saveProduct()">Save Product</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD PROMO MODAL -->
+<div class="modal-bg" id="addPromoModal" style="display:none">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h2>🎁 New Coupon Code</h2>
+      <button class="modal-close" id="closeAddPromo">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <label class="form-group">
+          <span>Coupon Code</span>
+          <input class="form-input" id="promoCodeInput" placeholder="e.g. SAVE20" style="text-transform:uppercase;letter-spacing:2px"/>
+        </label>
+        <label class="form-group">
+          <span>Discount (%)</span>
+          <input class="form-input" id="promoDiscountInput" type="number" placeholder="20"/>
+        </label>
+      </div>
+      <label class="form-group">
+        <span>Description</span>
+        <input class="form-input" id="promoDescInput" placeholder="e.g. 20% off all orders"/>
+      </label>
+      <label class="form-group">
+        <span>Expiry Date</span>
+        <input class="form-input" id="promoExpiryInput" type="date"/>
+      </label>
+    </div>
+    <div class="modal-footer">
+      <button class="action-btn secondary" onclick="document.getElementById('addPromoModal').style.display='none'">Cancel</button>
+      <button class="action-btn primary" id="savePromoBtn">Save Coupon</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="dash-toast" id="dashToast" style="display:none"></div>
+
+<script src="js/i18n.js"></script>
+<script src="js/data.js"></script>
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

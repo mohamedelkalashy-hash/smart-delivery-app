@@ -1,0 +1,28 @@
+# ===========================
+# Smart Delivery — .gitignore
+# ===========================
+
+# Secrets — NEVER commit these
+.env
+.env.local
+.env.production
+backend/appsettings.Production.json
+backend/smart_delivery.db
+backend/smart_delivery.db-shm
+backend/smart_delivery.db-wal
+
+# .NET build outputs
+backend/bin/
+backend/obj/
+
+# Node (if used for tooling)
+node_modules/
+
+# VS / Rider IDE
+.vs/
+.idea/
+*.user
+
+# OS files
+.DS_Store
+Thumbs.db
